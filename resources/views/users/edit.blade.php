@@ -1,8 +1,10 @@
-
+```php
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Edit User</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User | User Management System</title>
 
     <style>
         * {
@@ -10,179 +12,152 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
             margin: 0;
             padding: 40px 20px;
-            color: #1e293b;
+            font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            background: #f8f2e9;
+            color: #3b2525;
         }
 
         .container {
-            max-width: 550px;
+            max-width: 600px;
             margin: 30px auto;
-            background: white;
-            padding: 35px;
+            background: #ffffff;
+            padding: 40px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 6px solid #7b1113;
+            box-shadow: 0 5px 20px rgba(55, 25, 25, 0.10);
+        }
+
+        .university-label {
+            color: #9b7b28;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
         h1 {
-            margin-top: 0;
-            margin-bottom: 8px;
+            margin: 0 0 8px;
+            color: #7b1113;
+            font-size: 30px;
         }
 
         .subtitle {
-            color: #64748b;
-            margin-bottom: 28px;
+            color: #806f65;
+            margin-bottom: 30px;
+            font-size: 15px;
         }
 
         label {
             display: block;
             margin-bottom: 8px;
             font-weight: bold;
+            color: #572426;
         }
 
-        input {
+        input, select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
+            padding: 13px;
+            border: 1px solid #d8c9b8;
             border-radius: 7px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             font-size: 15px;
+            font-family: Arial, sans-serif;
+            background: #fffdf9;
+            color: #3b2525;
         }
 
-        input:focus {
+        input:focus, select:focus {
             outline: none;
-            border-color: #2563eb;
+            border-color: #9b7b28;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        .error-box {
+            background: #fff0f0;
+            border-left: 4px solid #a52a2a;
+            color: #a52a2a;
+            padding: 12px 16px;
+            margin-bottom: 22px;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .error-box p {
+            margin: 5px 0;
         }
 
         .actions {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             margin-top: 10px;
         }
 
         .btn {
-            display: inline-block;
-            padding: 11px 20px;
-            border-radius: 7px;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 20px;
             border: none;
-            cursor: pointer;
+            border-radius: 7px;
             font-size: 14px;
             font-weight: bold;
-            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
         }
 
         .btn-primary {
-            background: #2563eb;
+            background: #7b1113;
             color: white;
         }
 
         .btn-primary:hover {
-            background: #1d4ed8;
+            background: #5c0c0e;
         }
 
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #334155;
+        .btn-back {
+            background: #e9dfd2;
+            color: #572426;
         }
 
-        .btn-secondary:hover {
-            background: #cbd5e1;
+        .btn-back:hover {
+            background: #d9c9b7;
         }
 
-        .error {
-            color: #dc2626;
-            font-size: 13px;
-            margin-top: -15px;
-            margin-bottom: 15px;
+        .footer {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid #eadfce;
+            text-align: center;
+            color: #9b7b28;
+            font-size: 12px;
+            letter-spacing: 1px;
         }
-        /* General button design */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: Arial, sans-serif;
-}
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 20px;
+            }
 
-.btn:active {
-    transform: translateY(0);
-}
+            .actions {
+                flex-direction: column;
+            }
 
-/* Add and Save */
-.btn-primary {
-    background: #2563eb;
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #1d4ed8;
-}
-
-/* Edit */
-.btn-edit {
-    background: #e0f2fe;
-    color: #0369a1;
-}
-
-.btn-edit:hover {
-    background: #bae6fd;
-}
-
-/* Restore */
-.btn-restore {
-    background: #16a34a;
-    color: white;
-}
-
-.btn-restore:hover {
-    background: #15803d;
-}
-
-/* Archive */
-.btn-archive {
-    background: #dc2626;
-    color: white;
-}
-
-.btn-archive:hover {
-    background: #b91c1c;
-}
-
-/* Back */
-.btn-back {
-    background: #64748b;
-    color: white;
-}
-
-.btn-back:hover {
-    background: #475569;
-}
-
-/* View Archived */
-.btn-secondary {
-    background: #334155;
-    color: white;
-}
-
-.btn-secondary:hover {
-    background: #1e293b;
-}
+            .btn {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -190,11 +165,13 @@
 
 <div class="container">
 
+    <div class="university-label">User Management System</div>
+
     <h1>Edit User</h1>
     <p class="subtitle">Update the user's information below.</p>
 
     @if ($errors->any())
-        <div style="color: #dc2626; margin-bottom: 20px;">
+        <div class="error-box">
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
@@ -211,22 +188,19 @@
             id="name"
             name="name"
             value="{{ old('name', $user->name) }}"
+            placeholder="Enter user's name"
             required
         >
+
         <label for="status">Status</label>
-<select
-    name="status"
-    id="status"
-    required
-    style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; margin-bottom: 20px; font-size: 15px;"
->
-    <option value="active" {{ old('status', $user->status) === 'active' ? 'selected' : '' }}>
-        Active
-    </option>
-    <option value="inactive" {{ old('status', $user->status) === 'inactive' ? 'selected' : '' }}>
-        Inactive
-    </option>
-</select>
+        <select name="status" id="status" required>
+            <option value="active" {{ old('status', $user->status) === 'active' ? 'selected' : '' }}>
+                Active
+            </option>
+            <option value="inactive" {{ old('status', $user->status) === 'inactive' ? 'selected' : '' }}>
+                Inactive
+            </option>
+        </select>
 
         <label for="email">Email</label>
         <input
@@ -234,20 +208,25 @@
             id="email"
             name="email"
             value="{{ old('email', $user->email) }}"
+            placeholder="Enter email address"
             required
         >
 
         <div class="actions">
             <button type="submit" class="btn btn-primary">
-    ✓ Update User
-</button>
+                ✓ Update User
+            </button>
 
             <a href="{{ route('users.index') }}" class="btn btn-back">
-    ← Back
-</a>
+                ← Back
+            </a>
         </div>
 
     </form>
+
+    <div class="footer">
+        UNIVERSITY-INSPIRED DESIGN
+    </div>
 
 </div>
 
