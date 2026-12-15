@@ -43,22 +43,24 @@ public function archived()
     }
 
     // Save a new user
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:8',
-        ]);
+    // Save a new user
+public function store(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|min:8',
+        'status' => 'required|in:active,inactive',
+    ]);
 
-        $validated['password'] = Hash::make($validated['password']);
+    $validated['password'] = Hash::make($validated['password']);
 
-        User::create($validated);
+    User::create($validated);
 
-        return redirect()
-            ->route('users.index')
-            ->with('success', 'User added successfully!');
-    }
+    return redirect()
+        ->route('users.index')
+        ->with('success', 'User added successfully!');
+}
 
     public function show(string $id)
     {
@@ -85,6 +87,7 @@ public function update(Request $request, string $id)
             Rule::unique('users', 'email')->ignore($user->id),
         ],
         'password' => 'nullable|min:8',
+        'status' => 'required|in:active,inactive',
     ]);
 
     if (empty($validated['password'])) {

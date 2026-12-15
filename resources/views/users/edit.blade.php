@@ -213,6 +213,20 @@
             value="{{ old('name', $user->name) }}"
             required
         >
+        <label for="status">Status</label>
+<select
+    name="status"
+    id="status"
+    required
+    style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; margin-bottom: 20px; font-size: 15px;"
+>
+    <option value="active" {{ old('status', $user->status) === 'active' ? 'selected' : '' }}>
+        Active
+    </option>
+    <option value="inactive" {{ old('status', $user->status) === 'inactive' ? 'selected' : '' }}>
+        Inactive
+    </option>
+</select>
 
         <label for="email">Email</label>
         <input

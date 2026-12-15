@@ -3,14 +3,47 @@
 <html>
 <head>
     <title>Archived Users</title>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background: #f4f4f4;
+        * {
+            box-sizing: border-box;
         }
 
-        h1 { color: #333; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 25px;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .container {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 9px 14px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+        }
 
         table {
             width: 100%;
@@ -19,156 +52,67 @@
         }
 
         th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
+            padding: 13px 15px;
             text-align: left;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        th { background: #333; color: white; }
-
-        a {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #007bff;
+        th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
         }
-        .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 10px 17px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
 
-.btn-archive {
-    background: #334155;
-    color: white;
-}
+        td {
+            font-size: 14px;
+        }
 
-.btn-archive:hover {
-    background: #1e293b;
-    transform: translateY(-2px);
-}
+        .btn-restore {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-.btn-edit {
-    background: #2563eb;
-    color: white;
-}
+        .btn-restore:hover {
+            background: #bbf7d0;
+        }
 
-.btn-edit:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
-}
+        .restore-form {
+            margin: 0;
+        }
 
-.btn-back {
-    background: #64748b;
-    color: white;
-}
+        .empty {
+            color: #64748b;
+            text-align: center;
+        }
 
-.btn-back:hover {
-    background: #475569;
-    transform: translateY(-2px);
-}
-/* General button design */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: Arial, sans-serif;
-}
+        @media (max-width: 700px) {
+            .container {
+                overflow-x: auto;
+            }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-.btn:active {
-    transform: translateY(0);
-}
-
-/* Add and Save */
-.btn-primary {
-    background: #2563eb;
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #1d4ed8;
-}
-
-/* Edit */
-.btn-edit {
-    background: #e0f2fe;
-    color: #0369a1;
-}
-
-.btn-edit:hover {
-    background: #bae6fd;
-}
-
-/* Restore */
-.btn-restore {
-    background: #16a34a;
-    color: white;
-}
-
-.btn-restore:hover {
-    background: #15803d;
-}
-
-/* Archive */
-.btn-archive {
-    background: #dc2626;
-    color: white;
-}
-
-.btn-archive:hover {
-    background: #b91c1c;
-}
-
-/* Back */
-.btn-back {
-    background: #64748b;
-    color: white;
-}
-
-.btn-back:hover {
-    background: #475569;
-}
-
-/* View Archived */
-.btn-secondary {
-    background: #334155;
-    color: white;
-}
-
-.btn-secondary:hover {
-    background: #1e293b;
-}
+            table {
+                min-width: 650px;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+<div class="container">
 
     <h1>Archived Users</h1>
 
-    <a href="{{ route('users.index') }}" class="btn btn-back">
-    ← Back to Active Users
-</a>
+    <a href="{{ route('users.index') }}" class="btn-back">
+        ← Back to Active Users
+    </a>
 
     <table>
         <thead>
@@ -189,24 +133,32 @@
                     <td>{{ $user->email }}</td>
                     <td>{{ $user->deleted_at }}</td>
                     <td>
-    <form action="{{ route('users.restore', $user->id) }}" method="POST"
-      onsubmit="return confirm('Restore this user?')">
-    @csrf
-    @method('PATCH')
+                        <form
+                            action="{{ route('users.restore', $user->id) }}"
+                            method="POST"
+                            class="restore-form"
+                            onsubmit="return confirm('Restore this user?')"
+                        >
+                            @csrf
+                            @method('PATCH')
 
-    <button type="submit" class="btn btn-restore">
-        ↻ Restore
-    </button>
-</form>
-</td>
+                            <button type="submit" class="btn-restore">
+                                ↻ Restore
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">No archived users found.</td>
+                    <td colspan="5" class="empty">
+                        No archived users found.
+                    </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+</div>
 
 </body>
 </html>

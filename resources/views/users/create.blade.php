@@ -167,6 +167,18 @@
 
         <label>Password</label>
         <input type="password" name="password">
+        <div class="form-group">
+    <label for="status">Status</label>
+    <select
+    name="status"
+    id="status"
+    required
+    style="display: block; width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; margin-bottom: 30px; font-size: 15px;"
+>
+        <option value="active" selected>Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
+</div>
 
         @error('password')
             <div class="error">{{ $message }}</div>

@@ -187,6 +187,84 @@
     gap: 10px;
     margin-bottom: 18px;
 }
+body {
+    font-family: Arial, sans-serif;
+    margin: 25px;
+    background: #f8fafc;
+    color: #334155;
+}
+
+.container {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+}
+
+h1 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+th {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    border-left: none;
+    border-right: none;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.btn-edit,
+.btn-archive {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-edit {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.btn-archive {
+    background: #fef2f2;
+    color: #dc2626;
+}
     </style>
 </head>
 <body>
@@ -211,45 +289,55 @@
     </a>
 </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
 
-        <tbody>
-            @forelse ($users as $user)
-                <tr>
-                    <td>{{ $user->id }}</td>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>
-                        <a href="{{ route('users.edit', $user->id) }}" class="btn btn-edit">
-                        ✏️ Edit
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @forelse ($users as $user)
+            <tr>
+                <td>{{ $user->id }}</td>
+                <td>{{ $user->name }}</td>
+                <td>{{ $user->email }}</td>
+                <td>
+                    <span class="status {{ $user->status === 'active' ? 'active' : 'inactive' }}">
+                        {{ ucfirst($user->status) }}
+                    </span>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="{{ route('users.edit', $user->id) }}" class="btn-edit">
+                            Edit
                         </a>
 
-                        <form action="{{ route('users.destroy', $user->id) }}" method="POST"
-                        onsubmit="return confirm('Are you sure you want to archive this user?')">
-                        @csrf
-                        @method('DELETE')
+                        <form action="{{ route('users.destroy', $user->id) }}"
+                              method="POST"
+                              onsubmit="return confirm('Are you sure you want to archive this user?')">
+                            @csrf
+                            @method('DELETE')
 
-                        <button type="submit" class="btn btn-archive">
-                           🗄 Archive
-                        </button>
+                            <button type="submit" class="btn-archive">
+                                Archive
+                            </button>
                         </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4">No users found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+                    </div>
+                </td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="5">No users found.</td>
+            </tr>
+        @endforelse
+    </tbody>
+</table>
 
 </div>
 
